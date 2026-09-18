@@ -34,6 +34,7 @@ aliases: [Hjem, Home, DM2, MA-224]
 ## Verktøy
 - [[00 Casio-guide]] – alle kalkulatortriks samlet
 - [[00 Quiz-oversikt]] – hva hver quiz dekker + sjekklister
+- [[00 Delprøve 1]] – alt om delprøve 1: oppgavetyper, fasit og feller
 - [[00 Cheatsheet – alt]] – alle cheatsheets på én side
 - [[00 Eksamensoversikt]] – alle eksamensoppgaver 2021–2025 per tema
 

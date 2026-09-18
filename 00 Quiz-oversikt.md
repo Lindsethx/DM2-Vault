@@ -21,6 +21,9 @@ aliases: [Quizer, Quiz]
 ---
 
 ## Quiz 1 – Logikk, induksjon, grammatikker
+> [!tip] Egen side
+> [[00 Delprøve 1]] har oppgavetypene fra tidligere forsøk, med fasit og feller.
+
 **Temaer:** [[01 Logikk og bevis]] · [[02 Induksjon og rekursjon]] · [[03 Grammatikker]]
 
 - [ ] Avgjøre $\in$ vs $\subseteq$ for nøstede mengder → [[Oppskrift – Element eller delmengde]]
