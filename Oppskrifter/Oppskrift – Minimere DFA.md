@@ -3,7 +3,7 @@ tags: [oppskrift, tema/04]
 ---
 # Oppskrift – Minimere DFA
 
-Se [[DFA minimization]].
+Se [[DFA minimization]]. Visuell gjennomgang steg for steg: [[Oppskrift – Minimere DFA (visuell)]].
 
 ## Steg
 1. **Fjern** tilstander som ikke kan nås fra start.

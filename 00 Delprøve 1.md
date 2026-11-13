@@ -21,24 +21,24 @@ aliases: [Delprøve 1, Test 1, Quiz 1, Delprøve1]
 
 ## Oppgavetypene som har dukket opp
 
-| Type | Hva du gjør | Oppskrift |
-|---|---|---|
-| Sannhetstabell | fyll ut 8 rader, **forenkle formelen først** | [[Oppskrift – Sannhetstabell]] |
-| Mengder: $\in$ / $\subseteq$ | kryss av alle sanne | [[Oppskrift – Element eller delmengde]] |
-| Multipler $\cup$ / $\cap$ | lcm / deler-sjekk | [[Union and intersection]] |
-| Kontraposisjon | velg venstre- og høyreside | [[Contrapositive]] |
-| Kvantor-utsagn | kryss av alle sanne | [[Quantifiers]] |
-| Gyldige konklusjoner | hva følger av premissene | [[Inference rules]] |
-| Rekursiv følge | regn ledd, svar som **uttrykk** | [[Recursive definition]] |
-| gcd / lcm | Casio eller primfaktorisering | [[Oppskrift – GCD, LCM og Bézout]] |
-| Primtallsfaktorisering | skriv `p^e * q^f` | [[Prime factorization]] |
-| Tallbaser | base + **mellomregning i liste** | [[Oppskrift – Tallbaser]] |
-| Divisjon med rest | kvotient + rest, også negative | [[Oppskrift – Divisjon med rest]] |
-| Egendefinert presedens | bobler + assosiativitet | [[Oppskrift – Egendefinert presedens]] |
-| Hvilke strenger genereres | sjekk om ikke-terminaler kan avsluttes | [[Oppskrift – Hvilket språk genererer grammatikken]] |
-| EBNF → 4-tuppel | X1, X2, X3 for `{}`, `[]` | [[Oppskrift – EBNF til 4-tuppel]] |
-| Derivasjon med `>>` | ett steg om gangen | [[Oppskrift – Derivasjon og syntakstre]] |
-| Tvetydighet per startsymbol | True/False for hver | [[Oppskrift – Sjekke tvetydighet]] |
+| Type                         | Hva du gjør                                  | Oppskrift                                            |
+| ---------------------------- | -------------------------------------------- | ---------------------------------------------------- |
+| Sannhetstabell               | fyll ut 8 rader, **forenkle formelen først** | [[Oppskrift – Sannhetstabell]]                       |
+| Mengder: $\in$ / $\subseteq$ | kryss av alle sanne                          | [[Oppskrift – Element eller delmengde]]              |
+| Multipler $\cup$ / $\cap$    | lcm / deler-sjekk                            | [[Union and intersection]]                           |
+| Kontraposisjon               | velg venstre- og høyreside                   | [[Contrapositive]]                                   |
+| Kvantor-utsagn               | kryss av alle sanne                          | [[Quantifiers]]                                      |
+| Gyldige konklusjoner         | hva følger av premissene                     | [[Inference rules]]                                  |
+| Rekursiv følge               | regn ledd, svar som **uttrykk**              | [[Recursive definition]]                             |
+| gcd / lcm                    | Casio eller primfaktorisering                | [[Oppskrift – GCD, LCM og Bézout]]                   |
+| Primtallsfaktorisering       | skriv `p^e * q^f`                            | [[Prime factorization]]                              |
+| Tallbaser                    | base + **mellomregning i liste**             | [[Oppskrift – Tallbaser]]                            |
+| Divisjon med rest            | kvotient + rest, også negative               | [[Oppskrift – Divisjon med rest]]                    |
+| Egendefinert presedens       | bobler + assosiativitet                      | [[Oppskrift – Egendefinert presedens]]               |
+| Hvilke strenger genereres    | sjekk om ikke-terminaler kan avsluttes       | [[Oppskrift – Hvilket språk genererer grammatikken]] |
+| EBNF → 4-tuppel              | X1, X2, X3 for `{}`, `[]`                    | [[Oppskrift – EBNF til 4-tuppel]]                    |
+| Derivasjon med `>>`          | ett steg om gangen                           | [[Oppskrift – Derivasjon og syntakstre]]             |
+| Tvetydighet per startsymbol  | True/False for hver                          | [[Oppskrift – Sjekke tvetydighet]]                   |
 
 ---
 

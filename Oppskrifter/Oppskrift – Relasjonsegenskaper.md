@@ -5,6 +5,20 @@ tags: [oppskrift, tema/06]
 
 **Brukes på:** eksamen oppg. 6 (hvert år). Se [[Relation]].
 
+## Steg 0 – forenkle betingelsen først (formel-relasjoner)
+
+Før du tester noe: rydd opp i `xRy iff …`.
+
+- **Forekommer `y`?** Hvis ikke, er hvert `x` som passerer testen relatert til **alle** `y`.
+- **Kan betingelsen bli sann?** `x·x + 6 < 6` er `x² < 0` – aldri sant. `x + 3 > x` – alltid sant.
+
+| Utfall | R er | Refl. | Sym. | Antisym. | Trans. |
+|---|---|---|---|---|---|
+| aldri sann | tom | ❌ | ✅ | ✅ | ✅ |
+| alltid sann | full | ✅ | ✅ | ❌ (≥2 elem.) | ✅ |
+
+**Hvorfor:** symmetri, antisymmetri og transitivitet er *hvis*-setninger. Uten par er venstresiden alltid usann, og implikasjonen **vakuøst sann**. Refleksivitet er det eneste kravet som forlanger at noe finnes.
+
 ## Endelig liste av par
 
 | Egenskap | Sjekk | Moteksempel-form |

@@ -43,6 +43,9 @@ aliases: [Quizer, Quiz]
 - [ ] Tvetydighet → [[Oppskrift – Sjekke tvetydighet]]
 
 ## Quiz 2 – Automater, korrekte programmer, relasjoner
+> [!tip] Egen side
+> [[00 Delprøve 2]] har oppgavetypene fra tidligere forsøk, med fasit og feller.
+
 **Temaer:** [[04 Automater og regex]] · [[05 Korrekte programmer]] · [[06 Relasjoner]]
 
 - [ ] Lese og skrive regex → [[Regular expression]]
