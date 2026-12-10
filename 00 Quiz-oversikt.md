@@ -45,6 +45,7 @@ aliases: [Quizer, Quiz]
 ## Quiz 2 – Automater, korrekte programmer, relasjoner
 > [!tip] Egen side
 > [[00 Delprøve 2]] har oppgavetypene fra tidligere forsøk, med fasit og feller.
+> [[00 Delprøve 3]] samler tema 7–10.
 
 **Temaer:** [[04 Automater og regex]] · [[05 Korrekte programmer]] · [[06 Relasjoner]]
 
@@ -78,6 +79,9 @@ aliases: [Quizer, Quiz]
 - [ ] RSA → [[Oppskrift – RSA]]
 
 ## Quiz 4 – Lagrange og kodeteori
+> [!tip] Egen side
+> [[00 Delprøve 4]] har alle oppgavetypene fra tidligere forsøk, med snarveier, oppslagstabeller og fasit.
+
 **Temaer:** [[10 Lagrange]] · [[11 Kodeteori]] · [[12 Gruppekoder]]
 
 - [ ] Lagrange-argumenter: mulige ordener, indeks → [[Oppskrift – Lagrange-argumenter]]
