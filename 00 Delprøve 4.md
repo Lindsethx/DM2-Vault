@@ -34,7 +34,7 @@ Du får 6 forslag `(x, y, p, q, n)` + «None of the above». Kjør filteret **i 
 | --- | --- | --- |
 | 1 | Er **x partall**? | ja → ✗ (φ er alltid partall, så gcd(x, φ) ≥ 2) |
 | 2 | Er **p eller q** delelig med 3, 5, 7, 11 eller 13? | ja → ✗ |
-| 3 | Stemmer **p·q = n**? (sjekk siste siffer først) | nei → ✗ |
+| 3 | ~~p·q = n?~~ **Hopp over:** stemte i alle 24 forslag | – |
 | 4 | Produktkalkulatoren: Factor1 = x, Factor2 = y, Modulus = **(p−1)(q−1)** | resultat ≠ 1 → ✗ |
 
 Overlever alle fire → ✓. Ingen overlever → «None of the above».
@@ -81,113 +81,249 @@ Finner du raden her, trenger du ikke regne. Sortert på x.
 | 42185665 | 31377985 | 7249 | 6329 | 45878921 | ❌ | 7249 = 11·659 |
 
 > [!note] Mønster
-> Typisk 2 gyldige av 6. Alle ugyldige har vært enten **x partall**, **falskt primtall** eller **feil y**. p·q ≠ n har aldri dukket opp, men sjekk det likevel.
+> Typisk 2 gyldige av 6. Alle ugyldige har vært enten **x partall**, **falskt primtall** eller **feil y**. p·q = n stemte i alle 24, så den sjekken kan droppes.
 
 ---
 
 ## Q1b – RSA: knekk Bobs nøkkel
 
-Gitt `(n, x)` med lite n (< 6400) og en kryptert melding M.
+> [!abstract] Hele oppgaven på 5 linjer
+> 1. Finn **p** og **q** så p · q = n
+> 2. **φ = (p−1)(q−1)**
+> 3. **y** = tallet som gir x · y mod φ = 1 (Euklid-tabellen under)
+> 4. **m** = kalkulator: Base = M, Exponent = **y**, Modulus = **n**
+> 5. Sjekk: Base = m, Exponent = **x**, Modulus = n → skal gi **M**
 
-### Steg 1 – Faktoriser n: start ved √n og gå **nedover** i primtallslista
-p og q ligger nesten alltid nær hverandre, så du treffer etter 2–4 forsøk.
+Under er hvert steg løst på en ekte prøveoppgave (den fikk 0 poeng i forsøket fordi y ble satt lik φ):
 
-| n | √n | prøv | p · q |
+> **(n, x) = (2183, 2039)**, kryptert melding **M = 1027**
+
+---
+
+### Steg 1 – Finn p og q
+
+1. Regn ut √n på Casio: `√2183` → **46.7**
+2. Gå til primtallslista i oppgaven. Start på det største primtallet **under** 46.7 og gå nedover.
+3. Del n på hvert primtall. Første gang du får et **heltall**, er du ferdig.
+
+| Casio | Resultat | |
+| --- | --- | --- |
+| `2183÷43` | 50.77 | ikke heltall |
+| `2183÷41` | 53.24 | ikke heltall |
+| `2183÷37` | **59** | ✓ |
+
+**p = 37, q = 59**
+
+---
+
+### Steg 2 – Regn ut φ
+
+φ = (p − 1)(q − 1) = 36 · 58 = **2088**
+
+> [!warning] φ er IKKE svaret på a)
+> Forsøket svarte y = 2088. Det er φ, ikke y. Du trenger φ bare som hjelpetall i steg 3.
+
+---
+
+### Steg 3 – Finn y med Euklid-tabellen
+
+**Tabellen har tre kolonner: r, q og t.** De to første radene skriver du alltid slik:
+
+| | r | q | t |
 | --- | --- | --- | --- |
-| 1121 | 33.5 | 31, 29, 23, **19** | 19 · 59 |
-| 1961 | 44.3 | 43, 41, **37** | 37 · 53 |
-| 2183 | 46.7 | 43, 41, **37** | 37 · 59 |
-| 3953 | 62.9 | 61, **59** | 59 · 67 |
+| Rad 1 | **φ** | | **0** |
+| Rad 2 | **x** | | **1** |
 
-Casio: `1961÷43` → ikke heltall, `1961÷41` → ikke heltall, `1961÷37` → **53** ✓
+**Hver ny rad lages av de to radene rett over den.** Kall dem «to opp» og «én opp»:
 
-### Steg 2 – φ = (p−1)(q−1)
+- **q** (skrives på raden «én opp») = r(to opp) **Int÷** r(én opp)
+- **ny r** = r(to opp) **Rmdr** r(én opp)
+- **ny t** = t(to opp) **−** q · t(én opp)
 
-### Steg 3 – y = x⁻¹ mod φ med **Euklid-tabellen i én runde**
-Ingen tilbakesubstitusjon. Tre kolonner: rest r, kvotient q, og t.
+Stopp når **r = 1**. Da er **y = t** på den raden. Er t negativ, legger du til φ.
 
-- Start: r = φ, x  t = 0, 1
-- Hver ny rad: **q = r_forrige ÷ r (heltallsdel)**, ny r = rest, **ny t = t_forrige − q · t**
-- Når r = 1: **y = t** (legg til φ hvis t er negativ)
+> [!casio] Int÷ og Rmdr på fx-CG50
+> RUN-MAT → **OPTN** → **CALC** → `Int÷` (heltallsdel) og `Rmdr` (rest).
+> Eksempel: `2088 Int÷ 2039` → 1, `2088 Rmdr 2039` → 49.
 
-> [!example] n = 1961, x = 1379 → φ = 36 · 52 = 1872
+**Utfylt for x = 2039, φ = 2088:**
+
+| Rad | r | q | t | Slik fikk du t |
+| --- | --- | --- | --- | --- |
+| 1 | 2088 | | 0 | start |
+| 2 | 2039 | **1** | 1 | start |
+| 3 | 49 | **41** | −1 | 0 − **1**·1 |
+| 4 | 30 | **1** | 42 | 1 − **41**·(−1) |
+| 5 | 19 | **1** | −43 | −1 − **1**·42 |
+| 6 | 11 | **1** | 85 | 42 − **1**·(−43) |
+| 7 | 8 | **1** | −128 | −43 − **1**·85 |
+| 8 | 3 | **2** | 213 | 85 − **1**·(−128) |
+| 9 | 2 | **1** | −554 | −128 − **2**·213 |
+| 10 | **1** | | **767** | 213 − **1**·(−554) |
+
+Slik leser du rad 3: q på rad 2 er `2088 Int÷ 2039` = **1**. Ny r er `2088 Rmdr 2039` = **49**. Ny t er t(rad 1) − q · t(rad 2) = 0 − 1 · 1 = **−1**.
+
+r = 1 på rad 10, så **y = 767**. (Positiv, så du trenger ikke legge til φ.)
+
+> [!check] Sjekk y på Casio (tallene er små nok her)
+> `MOD(2039×767, 2088)` → **1** ✓
+> Får du ikke 1, har du regnet feil i tabellen.
+
+---
+
+### Steg 4 – Dekrypter
+
+Kalkulatoren i oppgaven: **Base = 1027** (M), **Exponent = 767** (y), **Modulus = 2183** (n) → **m = 1658**
+
+> [!warning] Modulus er n, ikke φ
+> φ bruker du bare i steg 3. Både kryptering og dekryptering skjer mod **n**.
+
+---
+
+### Steg 5 – Kontroller (gjør det alltid, det tar 10 sekunder)
+
+Base = **1658** (m), Exponent = **2039** (x), Modulus = **2183** (n) → **1027** = M ✓
+
+Får du M tilbake, er både y og m riktige.
+
+**Svar: y = 767, m = 1658**
+
+---
+
+### Øv selv (fasit i boksene)
+
+Gjør hele oppskriften på hver av disse før du åpner fasiten.
+
+**Øving 1:** (n, x) = (1121, 115), M = 448
+
+> [!success]- Fasit øving 1
+> √1121 ≈ 33.5 → 31, 29, 23, **19** → 1121 = 19 · 59
+> φ = 18 · 58 = 1044
+>
+> | r | q | t |
+> | --- | --- | --- |
+> | 1044 | | 0 |
+> | 115 | 9 | 1 |
+> | 9 | 12 | −9 |
+> | 7 | 1 | 109 |
+> | 2 | 3 | −118 |
+> | 1 | | 463 |
+>
+> **y = 463**, m = 448^463 mod 1121 = **676**. Sjekk: 676^115 mod 1121 = 448 ✓
+
+**Øving 2:** (n, x) = (1961, 1379), M = 41
+
+> [!success]- Fasit øving 2
+> √1961 ≈ 44.3 → 43, 41, **37** → 1961 = 37 · 53
+> φ = 36 · 52 = 1872
 >
 > | r | q | t |
 > | --- | --- | --- |
 > | 1872 | | 0 |
 > | 1379 | 1 | 1 |
-> | 493 | 2 | 0 − 1·1 = **−1** |
-> | 393 | 1 | 1 − 2·(−1) = **3** |
-> | 100 | 3 | −1 − 1·3 = **−4** |
-> | 93 | 1 | 3 − 3·(−4) = **15** |
-> | 7 | 13 | −4 − 1·15 = **−19** |
-> | 2 | 3 | 15 − 13·(−19) = **262** |
-> | 1 | | −19 − 3·262 = **−805** |
+> | 493 | 2 | −1 |
+> | 393 | 1 | 3 |
+> | 100 | 3 | −4 |
+> | 93 | 1 | 15 |
+> | 7 | 13 | −19 |
+> | 2 | 3 | 262 |
+> | 1 | | −805 |
 >
-> y = −805 + 1872 = **1067**. Sjekk: `MOD(1379×1067, 1872)` = 1 ✓
+> t = −805 er negativ → y = −805 + 1872 = **1067**. m = 41^1067 mod 1961 = **913**. Sjekk: 913^1379 mod 1961 = 41 ✓
 
-> [!casio] Casio-program INV (skriv det inn i kveld, test det på eksempelet over)
-> MENU → PRGM → NEW → navn `INV`:
-> ```
-> "X"?→X
-> "PHI"?→M
-> M→A
-> X→B
-> 0→C
-> 1→D
-> While B≠0
-> Int(A÷B)→Q
-> A-Q×B→R
-> B→A
-> R→B
-> C-Q×D→T
-> D→C
-> T→D
-> WhileEnd
-> If C<0
-> Then C+M→C
-> IfEnd
-> C◢
-> ```
-> Kjør: X = 1379, PHI = 1872 → **1067**. (`?` og `◢` ligger under PRGM-menyen, SHIFT VARS. `While`/`If` under COM.)
+**Øving 3:** (n, x) = (3953, 2503), M = 322
 
-### Steg 4 – Dekrypter med kalkulatoren i oppgaven
-Base = M, Exponent = y, Modulus = n → **m**.
-
-### Steg 5 – Sjekk (10 sekunder, gjør det alltid)
-Base = m, Exponent = **x**, Modulus = n → skal gi **M** tilbake. Gjør den ikke det, er y feil.
-
-### Fasit fra tidligere forsøk
-
-| (n, x) | p · q | φ | y | M | m |
-| --- | --- | --- | --- | --- | --- |
-| (1121, 115) | 19 · 59 | 1044 | 463 | 448 | 676 |
-| (1961, 1379) | 37 · 53 | 1872 | 1067 | 41 | 913 |
-| (2183, 2039) | 37 · 59 | 2088 | 767 | 1027 | 1658 |
-| (3953, 2503) | 59 · 67 | 3828 | 1927 | 322 | 1819 |
-
-> [!warning] Feller fra tidligere forsøk
-> - **y er IKKE φ.** Ett forsøk svarte y = 2088, som er φ. y er den *inverse* av x mod φ.
-> - Riktig y, men feil m → du brukte modulus φ i stedet for **n** i dekrypteringen.
+> [!success]- Fasit øving 3
+> √3953 ≈ 62.9 → 61, **59** → 3953 = 59 · 67
+> φ = 58 · 66 = 3828
+>
+> | r | q | t |
+> | --- | --- | --- |
+> | 3828 | | 0 |
+> | 2503 | 1 | 1 |
+> | 1325 | 1 | −1 |
+> | 1178 | 1 | 2 |
+> | 147 | 8 | −3 |
+> | 2 | 73 | 26 |
+> | 1 | | −1901 |
+>
+> t = −1901 → y = −1901 + 3828 = **1927**. m = 322^1927 mod 3953 = **1819**. Sjekk: 1819^2503 mod 3953 = 322 ✓
 
 ---
 
+### Alternativ: Casio-program INV (sparer steg 3)
+
+Skriv det inn i kveld og test det på øvingene over. Virker det, gir det y direkte.
+
+MENU → **Program** → NEW → navn `INV`:
+```
+"X"?→X
+"PHI"?→M
+M→A
+X→B
+0→C
+1→D
+While B≠0
+Int(A÷B)→Q
+A-Q×B→R
+B→A
+R→B
+C-Q×D→T
+D→C
+T→D
+WhileEnd
+If C<0
+Then C+M→C
+IfEnd
+C◢
+```
+Kjør: X = 2039, PHI = 2088 → **767**.
+(`?` og `◢` ligger under SHIFT VARS (PRGM). `While` og `If` ligger under COMMAND.)
+
 ## Q2a – Hamming min og max
 
-4 strenger → **6 par**. Lag et rutenett og fyll bare øvre halvdel:
+**Hamming-avstand = antall plasser der to strenger har ulikt siffer.** Du sammenligner alle par og finner minste og største avstand.
 
-| | B | C | D |
-| --- | --- | --- | --- |
-| **A** | d(A,B) | d(A,C) | d(A,D) |
-| **B** | | d(B,C) | d(B,D) |
-| **C** | | | d(C,D) |
+Eksempel fra en tidligere prøve: `[000100, 001010, 011010, 001000]`
 
-Tell posisjoner der bitene er ulike. Svar: minste og største tall i rutenettet.
+### Steg 1 – Gi strengene navn
+- A = `000100`
+- B = `001010`
+- C = `011010`
+- D = `001000`
 
-> [!tip] Snarveier
-> - **Se etter nesten-like strenger først.** Skiller to seg med 1 bit, er l_min = 1. Det var svaret i 5 av 6 tidligere forsøk.
-> - Er en av strengene `000000`: avstanden til den er bare antall 1-ere.
-> - l_max: sammenlign de to strengene som ser mest «motsatte» ut.
+4 strenger gir alltid **6 par**: AB, AC, AD, BC, BD, CD.
+
+### Steg 2 – Sammenlign hvert par
+Skriv de to strengene **rett over hverandre** og sett `^` under hver posisjon der sifrene er ulike. Tell `^`-ene.
+
+```
+A 000100        A 000100        A 000100
+B 001010        C 011010        D 001000
+    ^^^            ^^^^            ^^
+  AB = 3          AC = 4          AD = 2
+
+B 001010        B 001010        C 011010
+C 011010        D 001000        D 001000
+   ^                 ^             ^  ^
+  BC = 1          BD = 1          CD = 2
+```
+
+### Steg 3 – Plukk ut minst og størst
+Avstandene er 3, 4, 2, 1, 1 og 2.
+- **l_min = 1**
+- **l_max = 4**
+
+> [!tip] Triks for å gå fortere
+> - **Let etter nesten-like strenger først.** B og C er like bortsett fra ett siffer, så du vet med en gang at l_min = 1. Lavere enn 1 kan det ikke bli, fordi strengene er forskjellige.
+> - **Til l_max:** sammenlign strengene som ser mest forskjellige ut. Her har A en 1 der ingen andre har det, og C har flest 1-ere, så AC er et godt første forsøk.
+> - **Kontroller med antall 1-ere:** avstanden er alltid minst forskjellen i antall 1-ere. A har én 1-er og C har tre, så AC er minst 2.
+> - Er en av strengene `000000`, er avstanden til den bare antall 1-ere i den andre strengen.
+
+> [!casio] Kalkulator
+> `dm4.py` → valg **4**. Skriv strengene én og én, og trykk tom EXE når du er ferdig.
+
+### Fasit fra tidligere forsøk
 
 | Mengde | l_min | l_max |
 | --- | --- | --- |
@@ -202,23 +338,70 @@ Tell posisjoner der bitene er ulike. Svar: minste og største tall i rutenettet.
 
 ## Q2b – Støyende kanal (BSC)
 
-Bitfeil-sannsynlighet p, streng w med **n = 7** bit (har alltid vært 7). Sett **s = 1 − p**.
+Hver bit kommer enten riktig eller feil frem, og bitene er uavhengige av hverandre. Derfor **ganger du sannsynlighetene for hver bit**.
 
-| Spørsmål | Formel (n = 7) |
-| --- | --- |
-| a) ingen feil | **s⁷** |
-| b) høyst 1 feil | **s⁶ · (1 + 6p)** |
-| b) høyst 2 feil | **s⁵ · (1 + 5p + 15p²)** |
-| c) sende w, motta en *bestemt* r | **pᵈ · s⁷⁻ᵈ** der d = antall bit der w og r er ulike |
+Eksempel fra en tidligere prøve: p = 0.134, w = `0101110`, r = `0101010`
+
+### Steg 0 – Skriv opp de to tallene du trenger
+- **p = 0.134** er sannsynligheten for at én bit blir **feil**.
+- **s = 1 − p = 0.866** er sannsynligheten for at én bit kommer **riktig** frem.
+- **n = 7** er antall bit i w (tell sifrene i 0101110).
+
+### a) Ingen feil
+Alle 7 bitene må komme riktig frem:
+
+```
+s · s · s · s · s · s · s = s⁷
+0.866⁷ = 0.3653  →  0.365
+```
+
+### b) Høyst 1 feil
+«Høyst 1» betyr **0 feil ELLER 1 feil**, så du legger sammen de to.
+
+- **0 feil:** s⁷ (som i a).
+- **1 feil:** én bit er feil (p), de 6 andre er riktige (s⁶), og feilen kan sitte på **7** forskjellige plasser. Det gir 7 · p · s⁶.
+
+```
+s⁷ + 7·p·s⁶  =  s⁶ · (s + 7p)  =  s⁶ · (1 + 6p)
+0.866⁶ · (1 + 6·0.134) = 0.4218 · 1.804 = 0.7609  →  0.761
+```
+
+Du kan bruke kortformen **s⁶ · (1 + 6p)** rett, så slipper du å regne to ledd.
+
+### c) Sende w og motta en bestemt r
+Nå vet du **nøyaktig hvilke** bit som er feil. Tell hvor mange plasser w og r er ulike, akkurat som i [[#Q2a – Hamming min og max|Hamming-oppgaven]]:
+
+```
+w 0101110
+r 0101010
+      ^
+d = 1
+```
+
+1 bit er feil (p) og 6 er riktige (s⁶):
+
+```
+p¹ · s⁶ = 0.134 · 0.4218 = 0.0565  →  0.057
+```
 
 > [!warning] Fellene
-> - «**At most** 2» = 0 **+** 1 **+** 2 feil. Ett forsøk ga bare 2-feil-leddet (0.117 i stedet for **0.977**).
-> - c) er **ikke** binomisk: ingen C(7,d)-faktor, fordi feilene sitter på bestemte plasser.
-> - Rund av til **3 desimaler** helt til slutt.
+> - **c): ikke gang med 7.** Plassen til feilen er bestemt av r, så det finnes bare én måte det kan skje på.
+> - **«At most 2» = 0 + 1 + 2 feil.** Ett forsøk tok bare med 2-feil-leddet og svarte 0.117 i stedet for **0.977**.
+> - **Rund av til 3 desimaler bare helt til slutt.**
 
-> [!casio] Casio
-> STAT → DIST → BINOMIAL → **Bcd** (kumulativ): x = 1 eller 2, Numtrial = 7, p = p → «høyst x feil».
-> **Bpd** med x = 0 → «ingen feil».
+### Hele oppskriften
+
+| Spørsmål | Formel |
+| --- | --- |
+| Ingen feil | s⁷ |
+| Høyst 1 feil | s⁶ · (1 + 6p) |
+| Høyst 2 feil | s⁵ · (1 + 5p + 15p²) |
+| Bestemt r | pᵈ · s⁷⁻ᵈ (d = antall ulike plasser) |
+
+> [!casio] Kalkulator
+> `dm4.py` → valg **3**. Skriv p, w og r. Du får ingen feil, høyst 1/2/3 feil og P(motta r).
+
+### Fasit fra tidligere forsøk
 
 | p | a) ingen feil | b) høyst k feil | d i c) | c) bestemt r |
 | --- | --- | --- | --- | --- |
